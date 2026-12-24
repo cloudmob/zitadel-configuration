@@ -53,7 +53,6 @@
         <a href="#jwt">Integração com JwtBearer</a>
         <a href="#roles">Roles do ZITADEL</a>
         <a href="#api">Referência da API</a>
-        <a href="#publicacao">Publicação do pacote</a>
       </aside>
 
       <div class="content">
@@ -259,16 +258,6 @@ public IActionResult AdminOnly() =&gt; Ok("Acesso permitido");</code></pre>
           </article>
         </section>
 
-        <section id="publicacao" class="doc-section">
-          <h2>Publicação do pacote</h2>
-          <p>Para empacotar e publicar uma nova versão:</p>
-          <div class="codeblock">
-            <div class="code-head"><span>bash</span><button type="button" class="copy" data-copy='dotnet pack -c Release
-dotnet nuget push bin/Release/Cloudmob.ZitadelConfiguration.1.0.0.nupkg --source nuget.org --api-key $NUGET_API_KEY'>Copiar</button></div>
-            <pre><code>dotnet pack -c Release
-dotnet nuget push bin/Release/Cloudmob.ZitadelConfiguration.1.0.0.nupkg --source nuget.org --api-key $NUGET_API_KEY</code></pre>
-          </div>
-        </section>
       </div>
     </div>
   </main>
