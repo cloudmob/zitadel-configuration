@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cloudmob.ZitadelConfiguration — Documentação</title>
+  <meta name="description" content="Documentacao de uso do pacote NuGet Cloudmob.ZitadelConfiguration para integracao com o ZITADEL em aplicacoes .NET." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f172a'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='monospace'>Z</text></svg>" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">Z</span>
+        <span>Cloudmob.ZitadelConfiguration</span>
+      </a>
+      <nav class="topnav">
+        <a href="#instalacao">Instalação</a>
+        <a href="#configuracao">Configuração</a>
+        <a href="#roles">Roles</a>
+        <a href="#api">API</a>
+        <a class="gh" href="https://github.com/cloudmob/zitadel-configuration" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="badge">Pacote NuGet · .NET 10</span>
+        <h1>Integração com <span>ZITADEL</span><br />simples e tipada para .NET</h1>
+        <p class="lead">
+          Opções de configuração com validação e conversão automática das roles do ZITADEL
+          em <code>ClaimTypes.Role</code>, prontas para usar com <code>[Authorize(Roles = "...")]</code>.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#instalacao">Começar agora</a>
+          <a class="btn" href="https://www.nuget.org/packages/Cloudmob.ZitadelConfiguration" target="_blank" rel="noopener">Ver no NuGet ↗</a>
+        </div>
+        <div class="install-box">
+          <code>dotnet add package Cloudmob.ZitadelConfiguration</code>
+          <button type="button" class="copy" data-copy="dotnet add package Cloudmob.ZitadelConfiguration" aria-label="Copiar comando">Copiar</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <p class="sidebar-title">Nesta página</p>
+        <a href="#instalacao">Instalação</a>
+        <a href="#configuracao">Configuração</a>
+        <a href="#jwt">Integração com JwtBearer</a>
+        <a href="#roles">Roles do ZITADEL</a>
+        <a href="#api">Referência da API</a>
+        <a href="#publicacao">Publicação do pacote</a>
+      </aside>
+
+      <div class="content">
+        <section id="instalacao" class="doc-section">
+          <h2>Instalação</h2>
+          <p>Adicione o pacote ao seu projeto .NET 10:</p>
+          <div class="codeblock">
+            <div class="code-head"><span>bash</span><button type="button" class="copy" data-copy="dotnet add package Cloudmob.ZitadelConfiguration">Copiar</button></div>
+            <pre><code>dotnet add package Cloudmob.ZitadelConfiguration</code></pre>
+          </div>
+          <p>Ou referencie diretamente no <code>.csproj</code>:</p>
+          <div class="codeblock">
+            <div class="code-head"><span>xml</span><button type="button" class="copy" data-copy="&lt;PackageReference Include=&quot;Cloudmob.ZitadelConfiguration&quot; Version=&quot;1.0.0&quot; /&gt;">Copiar</button></div>
+            <pre><code>&lt;PackageReference Include="Cloudmob.ZitadelConfiguration" Version="1.0.0" /&gt;</code></pre>
+          </div>
+        </section>
+
+        <section id="configuracao" class="doc-section">
+          <h2>Configuração</h2>
+          <p>
+            Vincule a seção <code>Zitadel</code> do <code>appsettings.json</code> às <code>ZitadelOptions</code>:
+          </p>
+          <div class="codeblock">
+            <div class="code-head"><span>appsettings.json</span><button type="button" class="copy" data-copy='{
+  "Zitadel": {
+    "Authority": "https://zitadel.cloudmob.dev",
+    "Audiences": [ "seu-project-id" ],
+    "ProjectId": "seu-project-id",
+    "ClockSkewSeconds": 60,
+    "RequireHttpsMetadata": true
+  }
+}'>Copiar</button></div>
+            <pre><code>{
+  "Zitadel": {
+    "Authority": "https://zitadel.cloudmob.dev",
+    "Audiences": [ "seu-project-id" ],
+    "ProjectId": "seu-project-id",
+    "ClockSkewSeconds": 60,
+    "RequireHttpsMetadata": true
+  }
+}</code></pre>
+          </div>
+
+          <h3>Registrando no DI</h3>
+          <div class="codeblock">
+            <div class="code-head"><span>Program.cs</span><button type="button" class="copy" data-copy='builder.Services.Configure&lt;ZitadelOptions&gt;(
+    builder.Configuration.GetSection(ZitadelOptions.SectionName));'>Copiar</button></div>
+            <pre><code>builder.Services.Configure&lt;ZitadelOptions&gt;(
+    builder.Configuration.GetSection(ZitadelOptions.SectionName));</code></pre>
+          </div>
+
+          <h3>Validando as opções</h3>
+          <p>
+            O método <code>Validate()</code> garante que <code>Authority</code> é uma URL absoluta válida
+            (HTTPS quando <code>RequireHttpsMetadata</code> estiver ativo), que há ao menos um
+            <code>Audience</code> válido e que <code>ClockSkewSeconds</code> não é negativo.
+          </p>
+          <div class="codeblock">
+            <div class="code-head"><span>C#</span><button type="button" class="copy" data-copy='var zitadel = builder.Configuration
+    .GetSection(ZitadelOptions.SectionName)
+    .Get&lt;ZitadelOptions&gt;() ?? new ZitadelOptions();
+
+zitadel.Validate();'>Copiar</button></div>
+            <pre><code>var zitadel = builder.Configuration
+    .GetSection(ZitadelOptions.SectionName)
+    .Get&lt;ZitadelOptions&gt;() ?? new ZitadelOptions();
+
+zitadel.Validate();</code></pre>
+          </div>
+        </section>
+
+        <section id="jwt" class="doc-section">
+          <h2>Integração com JwtBearer</h2>
+          <p>
+            Valide o token emitido pelo ZITADEL usando <code>ZitadelOptions</code> e, no evento
+            <code>OnTokenValidated</code>, converta as roles do ZITADEL em claims de role do .NET:
+          </p>
+          <div class="codeblock">
+            <div class="code-head"><span>Program.cs</span><button type="button" class="copy" data-copy='builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =&gt;
+    {
+        options.Authority = zitadel.NormalizedAuthority;
+        options.Audience = zitadel.Audiences[0];
+        options.RequireHttpsMetadata = zitadel.RequireHttpsMetadata;
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateAudience = true,
+            ValidAudiences = zitadel.Audiences,
+            ClockSkew = TimeSpan.FromSeconds(zitadel.ClockSkewSeconds),
+        };
+        options.Events = new JwtBearerEvents
+        {
+            OnTokenValidated = context =&gt;
+            {
+                if (context.Principal?.Identity is ClaimsIdentity identity &amp;&amp;
+                    context.SecurityToken is not null)
+                {
+                    ZitadelRoleClaims.PopulateRoles(identity, context.SecurityToken, zitadel.ProjectId);
+                }
+
+                return Task.CompletedTask;
+            },
+        };
+    });'>Copiar</button></div>
+            <pre><code>builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =&gt;
+    {
+        options.Authority = zitadel.NormalizedAuthority;
+        options.Audience = zitadel.Audiences[0];
+        options.RequireHttpsMetadata = zitadel.RequireHttpsMetadata;
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateAudience = true,
+            ValidAudiences = zitadel.Audiences,
+            ClockSkew = TimeSpan.FromSeconds(zitadel.ClockSkewSeconds),
+        };
+        options.Events = new JwtBearerEvents
+        {
+            OnTokenValidated = context =&gt;
+            {
+                if (context.Principal?.Identity is ClaimsIdentity identity &amp;&amp;
+                    context.SecurityToken is not null)
+                {
+                    ZitadelRoleClaims.PopulateRoles(identity, context.SecurityToken, zitadel.ProjectId);
+                }
+
+                return Task.CompletedTask;
+            },
+        };
+    });</code></pre>
+          </div>
+          <div class="callout">
+            <strong>Dica:</strong> defina <code>ProjectId</code> para também ler o claim
+            <code>urn:zitadel:iam:org:project:{projectId}:roles</code>. Sem ele, apenas o claim
+            <code>urn:zitadel:iam:org:project:roles</code> é considerado.
+          </div>
+        </section>
+
+        <section id="roles" class="doc-section">
+          <h2>Roles do ZITADEL</h2>
+          <p>
+            No ZITADEL, as roles chegam no JWT como um objeto JSON indexado pelo role key. O método
+            <code>ZitadelRoleClaims.PopulateRoles</code> lê esse objeto e adiciona cada role como uma
+            claim <code>ClaimTypes.Role</code> na identidade, evitando duplicatas.
+          </p>
+          <div class="codeblock">
+            <div class="code-head"><span>Payload do JWT (exemplo)</span><button type="button" class="copy" data-copy='{
+  "urn:zitadel:iam:org:project:roles": {
+    "admin": { "123456": "cloudmob" },
+    "viewer": { "123456": "cloudmob" }
+  }
+}'>Copiar</button></div>
+            <pre><code>{
+  "urn:zitadel:iam:org:project:roles": {
+    "admin": { "123456": "cloudmob" },
+    "viewer": { "123456": "cloudmob" }
+  }
+}</code></pre>
+          </div>
+          <p>Depois disso, os atributos padrão do ASP.NET Core funcionam normalmente:</p>
+          <div class="codeblock">
+            <div class="code-head"><span>C#</span><button type="button" class="copy" data-copy='[Authorize(Roles = "admin")]
+[HttpGet("admin")]
+public IActionResult AdminOnly() =&gt; Ok("Acesso permitido");'>Copiar</button></div>
+            <pre><code>[Authorize(Roles = "admin")]
+[HttpGet("admin")]
+public IActionResult AdminOnly() =&gt; Ok("Acesso permitido");</code></pre>
+          </div>
+        </section>
+
+        <section id="api" class="doc-section">
+          <h2>Referência da API</h2>
+
+          <article class="api-card">
+            <h3><code>ZitadelOptions</code></h3>
+            <p>Opções de configuração da integração com o ZITADEL.</p>
+            <table>
+              <thead><tr><th>Membro</th><th>Tipo</th><th>Descrição</th></tr></thead>
+              <tbody>
+                <tr><td><code>SectionName</code></td><td><code>const string</code></td><td>Nome da seção de configuração (<code>"Zitadel"</code>).</td></tr>
+                <tr><td><code>Authority</code></td><td><code>string</code></td><td>Issuer/Authority do ZITADEL, ex.: <code>https://zitadel.cloudmob.dev</code>.</td></tr>
+                <tr><td><code>Audiences</code></td><td><code>string[]</code></td><td>Audiences aceitos no claim <code>aud</code> (project id e/ou client id).</td></tr>
+                <tr><td><code>ProjectId</code></td><td><code>string?</code></td><td>Project id opcional para ler também o claim de roles específico do projeto.</td></tr>
+                <tr><td><code>ClockSkewSeconds</code></td><td><code>int</code></td><td>Tolerância de relógio na validação de <code>exp</code>/<code>nbf</code> (padrão: 60).</td></tr>
+                <tr><td><code>RequireHttpsMetadata</code></td><td><code>bool</code></td><td>Exige HTTPS para discovery/JWKS (padrão: <code>true</code>).</td></tr>
+                <tr><td><code>NormalizedAuthority</code></td><td><code>string</code></td><td>Authority sem espaços nas pontas e sem barra final.</td></tr>
+                <tr><td><code>Validate()</code></td><td><code>void</code></td><td>Valida as opções; lança <code>InvalidOperationException</code> se inválidas.</td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="api-card">
+            <h3><code>ZitadelRoleClaims</code></h3>
+            <p>Converte o claim de roles do ZITADEL em <code>ClaimTypes.Role</code>.</p>
+            <table>
+              <thead><tr><th>Membro</th><th>Descrição</th></tr></thead>
+              <tbody>
+                <tr><td><code>PopulateRoles(ClaimsIdentity identity, SecurityToken securityToken, string? projectId = null)</code></td><td>Lê o payload do <code>JsonWebToken</code> e adiciona as roles como claims <code>ClaimTypes.Role</code>. Ignorado se o token não for um <code>JsonWebToken</code>.</td></tr>
+              </tbody>
+            </table>
+          </article>
+        </section>
+
+        <section id="publicacao" class="doc-section">
+          <h2>Publicação do pacote</h2>
+          <p>Para empacotar e publicar uma nova versão:</p>
+          <div class="codeblock">
+            <div class="code-head"><span>bash</span><button type="button" class="copy" data-copy='dotnet pack -c Release
+dotnet nuget push bin/Release/Cloudmob.ZitadelConfiguration.1.0.0.nupkg --source nuget.org --api-key $NUGET_API_KEY'>Copiar</button></div>
+            <pre><code>dotnet pack -c Release
+dotnet nuget push bin/Release/Cloudmob.ZitadelConfiguration.1.0.0.nupkg --source nuget.org --api-key $NUGET_API_KEY</code></pre>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>
+      Cloudmob.ZitadelConfiguration ·
+      <a href="https://github.com/cloudmob/zitadel-configuration" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://www.nuget.org/packages/Cloudmob.ZitadelConfiguration" target="_blank" rel="noopener">NuGet</a>
+    </p>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".copy").forEach(function (button) {
+      button.addEventListener("click", async function () {
+        var text = button.getAttribute("data-copy") || "";
+        try {
+          await navigator.clipboard.writeText(text);
+          var original = button.textContent;
+          button.textContent = "Copiado!";
+          setTimeout(function () { button.textContent = original; }, 1500);
+        } catch (e) {
+          button.textContent = "Erro";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

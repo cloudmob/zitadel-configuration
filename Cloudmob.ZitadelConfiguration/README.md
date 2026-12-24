@@ -1,5 +1,7 @@
 # Cloudmob.ZitadelConfiguration
 
+Documentacao completa: https://cloudmob.github.io/zitadel-configuration/
+
 Configuracao e utilitarios de integracao com o [ZITADEL](https://zitadel.com/) para .NET:
 
 - `ZitadelOptions`: opcoes de configuracao (authority, audiences, project id, clock skew, HTTPS) com validacao.
