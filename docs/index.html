@@ -79,7 +79,7 @@
           <div class="codeblock">
             <div class="code-head"><span>appsettings.json</span><button type="button" class="copy" data-copy='{
   "Zitadel": {
-    "Authority": "https://zitadel.cloudmob.dev",
+    "Authority": "sua-zitadel-url",
     "Audiences": [ "seu-project-id" ],
     "ProjectId": "seu-project-id",
     "ClockSkewSeconds": 60,
@@ -88,7 +88,7 @@
 }'>Copiar</button></div>
             <pre><code>{
   "Zitadel": {
-    "Authority": "https://zitadel.cloudmob.dev",
+    "Authority": "sua-zitadel-url",
     "Audiences": [ "seu-project-id" ],
     "ProjectId": "seu-project-id",
     "ClockSkewSeconds": 60,
@@ -204,14 +204,14 @@ zitadel.Validate();</code></pre>
           <div class="codeblock">
             <div class="code-head"><span>Payload do JWT (exemplo)</span><button type="button" class="copy" data-copy='{
   "urn:zitadel:iam:org:project:roles": {
-    "admin": { "123456": "cloudmob" },
-    "viewer": { "123456": "cloudmob" }
+    "admin": { "123456": "zitadel" },
+    "viewer": { "123456": "zitadel" }
   }
 }'>Copiar</button></div>
             <pre><code>{
   "urn:zitadel:iam:org:project:roles": {
-    "admin": { "123456": "cloudmob" },
-    "viewer": { "123456": "cloudmob" }
+    "admin": { "123456": "zitadel" },
+    "viewer": { "123456": "zitadel" }
   }
 }</code></pre>
           </div>
@@ -236,7 +236,7 @@ public IActionResult AdminOnly() =&gt; Ok("Acesso permitido");</code></pre>
               <thead><tr><th>Membro</th><th>Tipo</th><th>Descrição</th></tr></thead>
               <tbody>
                 <tr><td><code>SectionName</code></td><td><code>const string</code></td><td>Nome da seção de configuração (<code>"Zitadel"</code>).</td></tr>
-                <tr><td><code>Authority</code></td><td><code>string</code></td><td>Issuer/Authority do ZITADEL, ex.: <code>https://zitadel.cloudmob.dev</code>.</td></tr>
+                <tr><td><code>Authority</code></td><td><code>string</code></td><td>Issuer/Authority do ZITADEL, ex.: <code>https://zitadel.seudominio.com</code>.</td></tr>
                 <tr><td><code>Audiences</code></td><td><code>string[]</code></td><td>Audiences aceitos no claim <code>aud</code> (project id e/ou client id).</td></tr>
                 <tr><td><code>ProjectId</code></td><td><code>string?</code></td><td>Project id opcional para ler também o claim de roles específico do projeto.</td></tr>
                 <tr><td><code>ClockSkewSeconds</code></td><td><code>int</code></td><td>Tolerância de relógio na validação de <code>exp</code>/<code>nbf</code> (padrão: 60).</td></tr>
