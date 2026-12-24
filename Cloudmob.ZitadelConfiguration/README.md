@@ -22,7 +22,7 @@ builder.Services.Configure<ZitadelOptions>(builder.Configuration.GetSection(Zita
 ```json
 {
   "Zitadel": {
-    "Authority": "https://zitadel.cloudmob.dev",
+    "Authority": "https://zitadel.seudominio.com",
     "Audiences": [ "seu-project-id" ],
     "ProjectId": "seu-project-id",
     "ClockSkewSeconds": 60,
