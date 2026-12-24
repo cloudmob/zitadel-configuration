@@ -1,0 +1,182 @@
+# ==============================================================================
+# .NET / Visual Studio / Rider / VS Code
+# ==============================================================================
+
+# Diretorios de build
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+artifacts/
+publish/
+nupkg/
+*.nupkg
+*.snupkg
+*.symbols.nupkg
+*.nupkg.tmp
+
+# Cache e restore
+project.lock.json
+project.fragment.lock.json
+*.nuget.props
+*.nuget.targets
+*.nuget.cache
+.nuget/
+packages/
+*.lock.json
+
+# Arquivos gerados pelo SDK
+*.assets.json
+*.cache
+*.dll
+*.exe
+*.pdb
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.tmp
+*.tmp_proj
+*_i.c
+*_p.c
+*_wpftmp.csproj
+*.tlog
+*.log
+*.vspscc
+*.vssscc
+.builds
+*.coverage
+*.coveragexml
+*.trx
+TestResults/
+coverage/
+coverage*.json
+coverage*.xml
+coverage*.info
+*.cobertura.xml
+BenchmarkDotNet.Artifacts/
+dotnet-tools.json.lock
+
+# IDEs
+.vs/
+.vscode/
+.idea/
+*.DotSettings.user
+*.rider.xml
+*.iml
+
+# ==============================================================================
+# macOS
+# ==============================================================================
+
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+.DocumentRevisions-V100
+.Icon?
+.Com.apple.timemachine.donotpresent
+.MobileBackups/
+.metadata_never_index
+*.icloud
+*.moved-aside
+*.orig
+*.bak
+!*.bak.template
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+DerivedData/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+timeline.xctimeline
+playground.xcworkspace
+.swiftpm/
+.build/
+
+# ==============================================================================
+# Linux
+# ==============================================================================
+
+*~
+*.swp
+*.swo
+*.swn
+.*.swp
+.~lock.*
+.trash/
+.Trash-*/
+.cache/
+.local/
+.config/
+.venv/
+*.kate-swp
+*.kde4/
+*.directory
+*.pid
+*.sock
+core
+core.*
+*.deb
+*.rpm
+*.AppImage
+*.snap
+*.flatpak
+
+# ==============================================================================
+# Sistema / editores
+# ==============================================================================
+
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+*.code-workspace
+*.sublime-project
+*.sublime-workspace
+*~
+\#*\#
+.\#*
+
+# ==============================================================================
+# Secrets / ambiente local
+# ==============================================================================
+
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.local.json
+secrets.json
+*.pfx
+*.p12
+*.key
+*.snk
+!*.snk.template
+
+# ==============================================================================
+# Node / ferramentas auxiliares (se houver scripts/frontend)
+# ==============================================================================
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+.yarn/
+dist/
+.tmp/
+.eslintcache
